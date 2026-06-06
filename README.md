@@ -1,6 +1,6 @@
 # SnapDetail
 
-**One product photo → a complete e-commerce detail page, written and designed by AI.**
+**One product photo → a complete e-commerce detail page — copy and color by AI, pages rendered by a Python engine.**
 
 <p align="center">
   <img src="assets/showcase_cream28.png" width="100%"/>
@@ -39,7 +39,7 @@ designer, and no API key required (free offline mode):
 
 ## Why
 
-To sell a product on Korean marketplaces (Naver SmartStore, Coupable, etc.) you
+To sell a product on Korean marketplaces (Naver SmartStore, Coupang, etc.) you
 need a long, image-based **detail page** (상세페이지). Sellers usually pay a
 designer **per page**, and every edit costs more time and money. For solo
 sellers and small businesses this is both a barrier to entry and a recurring
