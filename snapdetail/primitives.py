@@ -19,7 +19,9 @@ _SYS_DIRS = [
 
 # Candidate filenames per logical font role.
 _SERIF_KR = ["NotoSerifKR-VF.ttf", "NotoSerifKR.ttf", "NotoSerifCJKkr-Regular.otf",
-             "malgun.ttf", "AppleSDGothicNeo.ttc", "NanumMyeongjo.ttf"]
+             "NotoSerifCJK-Regular.ttc", "NotoSerifCJKkr-Regular.ttf",
+             "malgun.ttf", "AppleSDGothicNeo.ttc", "NanumMyeongjo.ttf",
+             "NotoSansKR-Regular.ttf", "NotoSansCJK-Regular.ttc", "NanumGothic.ttf"]
 _SANS = ["WorkSans-Bold.ttf", "arialbd.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf",
          "Helvetica.ttc", "segoeuib.ttf"]
 _SANS_R = ["WorkSans-Regular.ttf", "arial.ttf", "Arial.ttf", "DejaVuSans.ttf",
@@ -28,16 +30,37 @@ _DISPLAY = ["Italiana-Regular.ttf", "PlayfairDisplay-Regular.ttf",
             "GeorgiaItalic.ttf", "georgia.ttf", "DejaVuSerif.ttf"]
 
 
+_SYS_INDEX = None
+
+
+def _index_sys_dirs():
+    """Build a filename -> path index once, recursing into system font dirs.
+
+    Linux installs Noto CJK under nested dirs (e.g. .../opentype/noto/), so a
+    flat lookup misses them; walking the tree makes the engine find fonts on
+    Windows, macOS and Linux containers alike.
+    """
+    global _SYS_INDEX
+    if _SYS_INDEX is None:
+        _SYS_INDEX = {}
+        for d in _SYS_DIRS:
+            if not os.path.isdir(d):
+                continue
+            for root, _dirs, files in os.walk(d):
+                for fn in files:
+                    _SYS_INDEX.setdefault(fn, os.path.join(root, fn))
+    return _SYS_INDEX
+
+
 def _find(candidates):
     for name in candidates:
         p = os.path.join(_BUNDLED, name)
         if os.path.exists(p):
             return p
-    for d in _SYS_DIRS:
-        for name in candidates:
-            p = os.path.join(d, name)
-            if os.path.exists(p):
-                return p
+    idx = _index_sys_dirs()
+    for name in candidates:
+        if name in idx:
+            return idx[name]
     return None
 
 
