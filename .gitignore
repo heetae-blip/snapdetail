@@ -1,0 +1,22 @@
+# secrets
+.env
+*.key
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# generated output
+output/
+static/runs/
+examples/*/output/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
