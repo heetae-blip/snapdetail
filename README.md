@@ -3,11 +3,17 @@
 **One product photo → a complete e-commerce detail page, written and designed by AI.**
 
 <p align="center">
-  <img src="assets/showcase_vene.png" width="100%"/>
+  <img src="assets/showcase_cream28.png" width="100%"/>
 </p>
 
-<p align="center"><em>Real production detail pages built with SnapDetail — VENE brand (Glow Serum &amp; Rose Cream).<br/>
-Built with the VENE production builders in <a href="examples/vene">examples/vene/</a>.</em></p>
+<p align="center"><em>A complete 28-page e-commerce detail page, designed and built with SnapDetail (VENE Rose Cream).<br/>
+The cream &amp; serum builders live in <a href="examples/vene">examples/vene/</a>.</em></p>
+
+<p align="center"><strong>A closer look</strong> — hero, radiance mechanism, clinical data, key ingredients:</p>
+
+<p align="center">
+  <img src="assets/showcase_vene.png" width="100%"/>
+</p>
 
 ---
 
