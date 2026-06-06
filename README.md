@@ -111,6 +111,8 @@ snapdetail/
 
 - [ ] Fold the full 28-page VENE templates into the config-driven engine
       (ingredients table, comparison, reviews, certifications, FAQ, …)
+- [ ] Learn layout style from example detail pages (GPT few-shot) — reproduce
+      a new design from sample pages instead of hand-coding each layout
 - [ ] Category layout presets (cream / serum / device / food)
 - [ ] Multilingual copy output (EN / JP)
 - [ ] Merge to a single long image + marketplace upload guide
