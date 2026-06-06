@@ -20,8 +20,10 @@ The cream &amp; serum builders live in <a href="examples/vene">examples/vene/</a
 ## From a single new photo — automatically
 
 The config-driven engine generalizes those layouts. Give it **one product photo
-plus a name and price**, and it auto-builds a starter detail-page set — no
-designer, and no API key required (free offline mode):
+plus a name and price**, and it auto-builds a **13-page premium detail set** —
+comparison table, clinical stats, customer survey, reviews, certifications,
+full-ingredient list, FAQ and a spec table — no designer, and no API key
+required (free offline mode):
 
 <p align="center">
   <img src="assets/demo_strip.png" width="100%"/>
