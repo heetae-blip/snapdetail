@@ -57,7 +57,7 @@ _LOGO=Image.open(os.path.join(SRC,"logo_t.png")).convert("RGBA"); _LOGOL=Image.o
 def logo(cv,cx,y,w,light=False):
     L=_LOGOL if light else _LOGO; h=int(L.height*w/L.width); cv.alpha_composite(L.resize((w,h)),(int(cx-w/2),y)); return h
 def exnote(d,y,t="[예시 데이터 — 실제 수치로 교체 예정]"): ctext(d,W//2,y,t,workr(12),GRAY)
-# 좌측정렬 헤드 (형광 하이라이트 지원). hi=강조할 단어
+# left-aligned heading (highlighter supported). hi = word to emphasize
 def lhead(d,x,y,eng,line1,line2,sub,hi=None,sz=44,ec=ROSE):
     lt(d,x,y,eng,work(15),ec)
     yy=y+30
@@ -163,7 +163,7 @@ def p04():
         spark(d,150,ry+12,8,(255,206,178)); d.text((180,ry),kor,font=noto(21,b=True),fill=LT); tw=d.textlength(desc,font=noto(17)); d.text((W-150-tw,ry+3),desc,font=noto(17),fill=LTS); ry+=64
     save(cv,"05_solution.png")
 
-# 05 사회적 증거
+# 05 social proof
 def p05():
     H=700; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; wmark(d,"VENE",y=118,c=(254,236,242))
     y=lhead(d,60,72,"BRAND LAUNCH","런칭과 동시에","증명된 사랑","",sz=42)
@@ -176,7 +176,7 @@ def p05():
     by=cy+ch+22; card(d,60,by,W-120,92); ctext(d,cx,by+22,"먼저 만난 분들이 다시 찾는 크림",noto(20,b=True),CHAR); ctext(d,cx,by+56,"VENE 로즈 크림",noto(15),SOFT)
     save(cv,"14_social.png")
 
-# 06 콜라겐 (BEFORE/AFTER 콜라겐 메쉬 비교)
+# 06 collagen (before/after mesh comparison)
 def mesh(d,ox,oy,mw,mh,dense,line_c,node_c):
     cols,rows=(6,5) if dense else (4,4); gx=mw/(cols-1); gy=mh/(rows-1); nodes=[]
     np.random.seed(7 if dense else 3); jt=6 if dense else 13
@@ -205,7 +205,7 @@ def p06():
     by=benefitlist(d,ny+22,"콜라겐이 채워지면, 이렇게 달라집니다",[("처진 볼·턱선이 탄탄하게","안에서 차오른 탄력이 얼굴 윤곽을 받쳐줍니다"),("늘어난 모공이 조여 매끈하게","탄력이 살아나며 피부 결이 정돈됩니다"),("화장이 들뜨지 않고 곱게 밀착","탄탄해진 피부 위로 메이크업이 매끈하게 얹힙니다")])
     save(cv,"06_collagen.png")
 
-# 07 배리어 (큰 피부컷 + 3중 장벽 단면)
+# 07 barrier (skin shot + 3-layer cross-section)
 def p07():
     H=1248; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; wmark(d,"BARRIER",y=140,c=(254,235,241))
     y=lhead(d,60,70,"BARRIER REPAIR","무너진 ","장벽을 다시","",hi="무너진 ",sz=42)
@@ -221,7 +221,7 @@ def p07():
     by=benefitlist(d,yy+3*78+10,"장벽이 채워지면, 이렇게 달라집니다",[("당김 없이 종일 촉촉하게","채운 수분을 가둬 마르지 않게 지켜줍니다"),("자극에 덜 붉어지는 편안한 피부","외부 자극을 막아 예민함을 가라앉힙니다"),("환경이 바뀌어도 흔들림 없이","찬바람·건조한 실내에도 무너지지 않습니다")])
     save(cv,"07_barrier.png")
 
-# 08 로즈
+# 08 rose
 def p08():
     H=958; cv=bggrad(H,bot=(249,220,229)); IMGH=htop(cv,"S3","VENICE ROSE COMPLEX","베네치아의 장미를 피부에","봄마다 봉오리를 건네던 약속을, 피부 속에",va=0.45,H=H,imgr=0.42,korsz=40)
     d=ImageDraw.Draw(cv); cx=W//2
@@ -236,7 +236,7 @@ def p08():
         pct=pc+"%"; pf=gl(26); pw=d.textlength(pct,font=pf); lt(d,W-86-pw,yy+54,pct,pf,ROSE); lbl="배합 함량"; lt(d,W-86-d.textlength(lbl,font=noto(11)),yy+22,lbl,noto(11),GRAY); yy+=138
     save(cv,"08_rose.png")
 
-# 09 HA 육각형
+# 09 hyaluronic acid (hexagon)
 def p09():
     H=1240; bg=np.zeros((H,W,3),np.uint8); top=(255,247,249); bot=(250,228,235)
     for y in range(H):
@@ -259,7 +259,7 @@ def p09():
     d.line([(440,cy0+20),(440,cy0+108)],fill=(238,216,221),width=1); ctext(d,610,cy0+26,"3중 분자량 설계",noto(19,b=True),CHAR); ctext(d,610,cy0+72,"표면·각질·심층 동시 케어",noto(14),SOFT)
     benefitlist(d,cy0+144,"겹겹이 채우면, 하루가 이렇게 달라집니다",[("아침까지 마르지 않는 속촉촉","자는 동안에도 수분이 유지돼 당김이 없습니다"),("푸석함 없이 종일 윤기","건조한 환경에서도 매끈한 광이 오래갑니다"),("잔주름이 도드라지지 않게","속부터 차오른 수분이 결을 부드럽게 펴줍니다")]); save(cv,"09_ha.png")
 
-# 10 임상 (검은 배경 + 큰 배지)
+# 10 clinical (dark bg + big badge)
 def p10():
     H=1300; cv=Image.new("RGBA",(W,H),DARK+(255,)); d=ImageDraw.Draw(cv); cx=W//2
     rimg(cv,"C5a",60,80,W-120,420,va=0.18); d=ImageDraw.Draw(cv)
@@ -280,7 +280,7 @@ def p10():
         lt(d,cxx+50,1136,lab,noto(15,b=True),LT)
     save(cv,"10_clinical.png")
 
-# 11 만족도 설문
+# 11 satisfaction survey
 def p11():
     H=828; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; wmark(d,"SURVEY",y=140,c=(254,235,241))
     y=lhead(d,60,72,"SATISFACTION SURVEY","100명이 ","직접 경험","",hi="100명이 ",sz=42)
@@ -294,7 +294,7 @@ def p11():
     for lb,pct in [("보습력 만족",94),("탄력 개선 체감",89),("장벽 진정 체감",91),("매끄러운 결 체감",88)]: surveyrow(d,80,yy,W-160,lb,pct); yy+=68
     save(cv,"12_survey.png")
 
-# 12 비포애프터
+# 12 before & after
 def p12():
     H=1020; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; lt(d,60,72,"BEFORE & AFTER",work(15),ROSE); lt(d,60,102,"4주, 거울 앞에서",noto(42,b=True),CHAR)
     iw=372; ih=420; gap=18; x0=(W-iw*2-gap)//2; y=190
@@ -312,7 +312,7 @@ def p12():
         ctext(d,px[i],py[i]-48,f"+{v}",gl(30),ROSE); ctext(d,px[i],base+14,lab,noto(15,b=True),SOFT)
     save(cv,"11_beforeafter.png")
 
-# 13 후기
+# 13 reviews
 def p13():
     H=1240; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; wmark(d,"REVIEW",y=140,c=(254,235,241))
     y=lhead(d,60,72,"REAL REVIEW","먼저 경험한","분들의 이야기","",sz=42)
@@ -329,7 +329,7 @@ def p13():
     for name,skin,text in revs: reviewcard(d,60,yy,W-120,156,name,skin,text); yy+=172
     save(cv,"13_review.png")
 
-# 14 텍스처
+# 14 texture
 def p14():
     H=1520; cv=bggrad(H); d=ImageDraw.Draw(cv); lt(d,60,66,"TEXTURE",work(15),ROSE); lt(d,60,96,"스미는 순간, 피부가 숨 쉬다",noto(38,b=True),CHAR)
     lt(d,60,164,"무겁지 않게, 그러나 충분하게. 닿는 순간 부드럽게 녹아",noto(17),SOFT); lt(d,60,196,"끈적임 없이 산뜻하게 마무리됩니다.",noto(17),SOFT)
@@ -338,7 +338,7 @@ def p14():
         glowimg(cv,nm,60,yy,iw,ih,va=va,rad=24); dd=ImageDraw.Draw(cv); tw=dd.textlength(cap,font=noto(19,b=True)); dd.rounded_rectangle([W//2-tw/2-22,yy+ih-54,W//2+tw/2+22,yy+ih-12],19,fill=WHT); ctext(dd,W//2,yy+ih-49,cap,noto(19,b=True),CHAR); yy+=ih+22
     benefitlist(d,yy,"이런 사용감이 좋습니다",[("바르는 순간 부드럽게 녹아","힘주지 않아도 스르륵 펴 발립니다"),("끈적임 없이 산뜻한 마무리","바른 뒤 바로 옷을 입어도 묻어나지 않습니다"),("가벼운데 보습은 충분하게","매일 써도 부담 없는 데일리 제형입니다")]); save(cv,"15_texture.png")
 
-# 15 인증 배지
+# 15 certification badges
 def p15():
     H=646; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; wmark(d,"CERTIFIED",y=150,c=(254,235,241))
     y=lhead(d,60,72,"CERTIFIED SAFE","믿을 수 있는","순한 처방","",sz=42)
@@ -347,7 +347,7 @@ def p15():
     for i,(eng,kor) in enumerate(certs): certbadge(d,x0+i*(r*2+gap),y+170,r,eng,kor)
     card(d,60,y+300,W-120,90); ctext(d,cx,y+320,"향료·파라벤·색소·미네랄오일 무첨가",noto(19,b=True),CHAR); ctext(d,cx,y+352,"민감성 피부 대상 인체적용시험 완료 · 비건 원료 사용",workr(13),SOFT); save(cv,"17_cert.png")
 
-# 16 안심처방
+# 16 clean formula
 def p16():
     H=792; cv=bggrad(H); d=ImageDraw.Draw(cv); cx=W//2; y=lhead(d,60,72,"CLEAN FORMULA","피부에 ","필요한 것만","",hi="필요한 것만",sz=42)
     lt(d,60,y+4,"민감한 날에도 안심할 수 있도록, 피부에 부담이 될 수 있는",noto(18),SOFT); lt(d,60,y+38,"6가지 성분을 처음부터 덜어냈습니다.",noto(18),SOFT)
@@ -362,7 +362,7 @@ def p16():
     lt(d,128,by2+20,"순한 처방, 그래서 매일 안심하고",noto(19,b=True),CHAR); lt(d,128,by2+52,"예민한 피부도 부담 없이 사용할 수 있습니다.",noto(16),SOFT)
     save(cv,"16_clean.png")
 
-# 17 사용법
+# 17 how to use
 def p17():
     H=1340; cv=bggrad(H); IMGH=htop(cv,"C2","HOW TO USE","하루 두 번, 마지막 단계에","아침·저녁 스킨케어의 마무리를 VENE로",va=0.10,H=H,imgr=0.60,korsz=42)
     d=ImageDraw.Draw(cv); lt(d,60,IMGH+22,"토너·세럼 다음, 가장 마지막에 발라 수분을 가둡니다.",noto(18),SOFT)
@@ -373,7 +373,7 @@ def p17():
     lt(d,128,yy+21,"TIP. 건조한 날엔 한 번 더",noto(19,b=True),ROSE); lt(d,128,yy+53,"손바닥에 덜어 얼굴 전체를 감싸면 수분이 오래 지속됩니다.",noto(15),SOFT)
     save(cv,"18_howto.png")
 
-# 18 추천
+# 18 recommendation
 def p18():
     H=1620; cv=bggrad(H); IMGH=htop(cv,"C1","FOR YOUR SKIN","이런 분께 추천합니다","무너진 유수분 밸런스가 고민이라면",va=0.10,H=H,imgr=0.60,korsz=42)
     d=ImageDraw.Draw(cv); lt(d,60,IMGH+22,"피부 고민에 맞춰, VENE 크림이 이렇게 채워드립니다.",noto(18),SOFT)
@@ -389,7 +389,7 @@ def p18():
         lt(d,146,yy+90,eff,noto(15),SOFT); yy+=134
     save(cv,"19_skintype.png")
 
-# 19 스토리
+# 19 story
 def p19():
     H=1180; cv=fb("C6",0.5,H,light=False,dark=True,dcol=(66,44,50))
     ov=np.zeros((H,W,4),np.uint8)
@@ -407,7 +407,7 @@ def p19():
         ctext(d,cx,yy,ln,noto(21),(255,243,241)); yy+=40
     save(cv,"02_story.png")
 
-# 20 세트
+# 20 set
 def p20():
     H=1000; cv=bggrad(H,bot=(250,226,232)); d=ImageDraw.Draw(cv); cx=W//2
     y=lhead(d,60,72,"PERFECT ROUTINE","함께 쓰면","완성되는 루틴","",sz=40)
@@ -422,7 +422,7 @@ def p20():
     lt(d,130,sy+20,"함께 쓰면, 서로의 효과를 끌어올립니다",noto(19,b=True),CHAR); lt(d,130,sy+52,"세럼이 흡수 길을 열고, 크림이 수분을 가둬 광채와 보습을 동시에.",noto(14),SOFT)
     save(cv,"20_set.png")
 
-# 21 스펙 / 22 전성분 / 23 고시
+# 21 spec / 22 ingredients / 23 notice
 def p21():
     H=1168; cv=bggrad(H); ih=372
     im=fill(imgf("cream"),W,ih,va=0.5); cv.alpha_composite(im.convert("RGBA"),(0,0))

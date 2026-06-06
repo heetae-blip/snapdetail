@@ -17,23 +17,34 @@ def _load_env(path=".env"):
 
 
 def spec_from_photo(photo_path: str, name: str, price: str = "",
-                    category: str = "cosmetic", model: str | None = None) -> ProductSpec:
+                    category: str = "cosmetic", model: str | None = None,
+                    brand: str | None = None, offline: bool = False) -> ProductSpec:
+    """Build a ProductSpec from a photo.
+
+    Uses OpenAI (Vision + GPT) when a key is available; otherwise falls back to
+    a free, offline, template-based copy so the pipeline always runs. Color
+    extraction is always real and local (no API).
+    """
     _load_env()
     model = model or os.environ.get("SNAPDETAIL_MODEL", "gpt-4o")
-    if not os.environ.get("OPENAI_API_KEY"):
-        raise RuntimeError(
-            "OPENAI_API_KEY가 없습니다. .env 파일이나 환경변수에 키를 설정하세요.")
-    from openai import OpenAI
-    client = OpenAI()
+    primary, accent = extract_palette(photo_path)      # local, free — always real
 
-    primary, accent = extract_palette(photo_path)      # local, free
-    desc = describe_photo(client, photo_path, model)   # Vision
-    if isinstance(desc, dict) and desc.get("category"):
-        category = desc["category"]
-    copy = write_copy(client, name, price, category, desc, model)  # GPT
+    use_api = not offline and bool(os.environ.get("OPENAI_API_KEY"))
+    if use_api:
+        from openai import OpenAI
+        client = OpenAI()
+        desc = describe_photo(client, photo_path, model)      # Vision
+        if isinstance(desc, dict) and desc.get("category"):
+            category = desc["category"]
+        copy = write_copy(client, name, price, category, desc, model)  # GPT
+        copy["_mode"] = "openai"
+    else:
+        from .offline import offline_copy
+        copy = offline_copy(name, category, price)            # free template
+        copy["_mode"] = "offline"
 
     spec = ProductSpec(
-        brand=copy.get("brand", "BRAND"),
+        brand=brand or copy.get("brand") or "BRAND",
         product_name=copy.get("product_name_en", name),
         product_name_ko=name,
         category=category,

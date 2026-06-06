@@ -11,7 +11,7 @@ venv/
 .pytest_cache/
 
 # generated output
-output/
+output*/
 static/runs/
 examples/*/output/
 

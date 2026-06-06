@@ -12,23 +12,23 @@ from typing import List, Dict, Tuple, Optional
 
 @dataclass
 class Ingredient:
-    name: str            # 성분명 (한글)
-    tag: str             # 짧은 효능 태그  e.g. "수분"
-    desc: str            # 한 줄 설명
-    pct: str = ""        # 배합 함량 표기  e.g. "4.8"
+    name: str            # ingredient name (Korean)
+    tag: str             # short benefit tag, e.g. "수분" (hydration)
+    desc: str            # one-line description
+    pct: str = ""        # blend percentage, e.g. "4.8"
 
 
 @dataclass
 class Benefit:
-    lead: str            # 굵은 한 줄
-    sub: str             # 부연 설명
+    lead: str            # bold headline
+    sub: str             # supporting line
 
 
 @dataclass
 class Stat:
-    value: str           # 숫자  e.g. "92"
-    label: str           # 라벨  e.g. "탄력 개선"
-    sub: str = ""        # 보조  e.g. "4주 후"
+    value: str           # number, e.g. "92"
+    label: str           # label, e.g. "탄력 개선" (firmness)
+    sub: str = ""        # sub, e.g. "4주 후" (after 4 weeks)
 
 
 @dataclass
@@ -42,23 +42,23 @@ class Step:
 class ProductSpec:
     # ── identity ──
     brand: str = "BRAND"
-    product_name: str = "Product"          # 영문 제품명 (히어로 타이틀)
-    product_name_ko: str = "제품"           # 한글 제품명
+    product_name: str = "Product"          # product name shown in the hero title
+    product_name_ko: str = "제품"           # Korean product name
     category: str = "cosmetic"             # cream / serum / ...
     volume: str = "50ml"
     price: str = "0원"
 
-    # ── theme (RGB) — AI는 사진에서 추출 ──
+    # ── theme (RGB) — extracted from the photo by AI ──
     primary: Tuple[int, int, int] = (208, 96, 112)
     accent: Tuple[int, int, int] = (232, 150, 140)
 
-    # ── copy (AI가 채움) ──
-    tagline_en: str = "Tone Up · Radiance"           # 히어로 영문 서브
-    tagline_ko: str = "매일이 다른 피부"                # 히어로 한글 서브
-    hook_top: str = "매일 바르는데"                     # 후크 상단
-    hook_main: str = "왜 그대로일까?"                   # 후크 메인
-    hook_sub: str = "근본 원인부터 다시 채워야 합니다."   # 후크 하단
-    solution_name: str = "시그니처 콤플렉스"             # 핵심 성분 묶음 이름
+    # ── copy (filled by AI) ──
+    tagline_en: str = "Tone Up · Radiance"           # hero English subcopy
+    tagline_ko: str = "매일이 다른 피부"                # hero Korean subcopy
+    hook_top: str = "매일 바르는데"                     # hook: top line
+    hook_main: str = "왜 그대로일까?"                   # hook: main line
+    hook_sub: str = "근본 원인부터 다시 채워야 합니다."   # hook: bottom line
+    solution_name: str = "시그니처 콤플렉스"             # signature complex name
     solution_en: str = "SIGNATURE COMPLEX"
 
     ingredients: List[Ingredient] = field(default_factory=list)
@@ -68,9 +68,9 @@ class ProductSpec:
 
     cta_line: str = "오늘부터, 더 아름답게"
 
-    # ── photos (파일 경로) ──
+    # ── photos (file paths) ──
     photos: Dict[str, str] = field(default_factory=dict)
-    # keys: hero, model, texture, closeup, cta  (없으면 hero로 대체)
+    # keys: hero, model, texture, closeup, cta  (falls back to hero)
 
     # ── meta ──
     notice: Dict[str, str] = field(default_factory=dict)

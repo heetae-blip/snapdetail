@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--name", help="product name (with --photo)")
     ap.add_argument("--price", default="", help="price (with --photo)")
     ap.add_argument("--category", default="cosmetic", help="product category (with --photo)")
+    ap.add_argument("--brand", default=None, help="brand name shown on the pages")
+    ap.add_argument("--offline", action="store_true", help="force offline copy (no API call)")
     ap.add_argument("--out", default="output", help="output directory")
     ap.add_argument("--base", default=".", help="base dir for resolving photo paths")
     ap.add_argument("--save-spec", help="also write the resolved spec to this JSON path")
@@ -39,8 +41,12 @@ def main():
         if not args.name:
             ap.error("--photo requires --name")
         from ai.pipeline import spec_from_photo
-        spec = spec_from_photo(args.photo, args.name, args.price, args.category)
+        spec = spec_from_photo(args.photo, args.name, args.price, args.category,
+                               brand=args.brand, offline=args.offline)
         spec.photos.setdefault("hero", os.path.abspath(args.photo))
+        has_key = bool(os.environ.get("OPENAI_API_KEY"))
+        mode = "OpenAI (Vision+GPT)" if (has_key and not args.offline) else "offline template (무료)"
+        print(f"mode  -> {mode}")
         base = args.base
     else:
         ap.error("one of --spec / --sample / --photo is required")

@@ -13,6 +13,10 @@ from .primitives import (gl, noto, work, workr, ital, ctext, lt, spaced, bggrad,
 W = 860
 
 
+def _has_kr(s):
+    return any("가" <= ch <= "힣" for ch in s)
+
+
 def _bg(t, H):
     return bggrad(W, H, t.bg_top, t.bg_bot)
 
@@ -39,8 +43,12 @@ def page_hero(spec, t, photo):
     else:
         y0 = int(H * 0.30)
     d = ImageDraw.Draw(cv); cx = W // 2
-    spaced(d, cx, y0 + 40, spec.brand.upper(), work(20), t.primary, sp=8)
-    spaced(d, cx, y0 + 92, spec.product_name, ital(52), t.char, sp=4)
+    brand = spec.brand.upper()
+    spaced(d, cx, y0 + 40, brand, noto(22, b=True) if _has_kr(brand) else work(20), t.primary, sp=8)
+    if _has_kr(spec.product_name):
+        ctext(d, cx, y0 + 94, spec.product_name, noto(46, b=True), t.char)
+    else:
+        spaced(d, cx, y0 + 96, spec.product_name, ital(52), t.char, sp=4)
     spaced(d, cx, y0 + 168, spec.tagline_en, work(15), t.primary, sp=2)
     ctext(d, cx, y0 + 206, spec.tagline_ko, noto(20), t.soft)
     ctext(d, cx, y0 + 262, f"{spec.volume}  ·  {spec.price}", noto(15, b=True), t.soft)
@@ -168,7 +176,8 @@ def page_cta(spec, t, photo):
         p.alpha_composite(Image.fromarray(fd)); cv.alpha_composite(p, (0, 0))
     d = ImageDraw.Draw(cv); cx = W // 2; y0 = imgH
     ctext(d, cx, y0 - 20, "피부는 기다려주지 않습니다", noto(24, b=True), t.light)
-    spaced(d, cx, y0 + 40, spec.brand.upper(), work(22), t.light, sp=8)
+    cb = spec.brand.upper()
+    spaced(d, cx, y0 + 40, cb, noto(24, b=True) if _has_kr(cb) else work(22), t.light, sp=8)
     ctext(d, cx, y0 + 96, spec.product_name_ko, noto(34, b=True), t.light)
     ctext(d, cx, y0 + 168, spec.cta_line, noto(20, b=True), t.lts)
     ctext(d, cx, y0 + 218, f"{spec.product_name}  ·  {spec.volume}  ·  {spec.price}", noto(15, b=True), t.lts)
