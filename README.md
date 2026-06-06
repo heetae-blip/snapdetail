@@ -9,10 +9,12 @@
 <p align="center"><em>One real product photo in → a full Korean-marketplace detail page out.<br/>
 Generated offline, free, no API key required.</em></p>
 
+<p align="center"><strong>Same engine, a different product</strong> — a serum, from one photo, with no code changes:</p>
+
 <p align="center">
-  <img src="assets/sample_hero.png" width="24%"/>
-  <img src="assets/sample_solution.png" width="24%"/>
-  <img src="assets/sample_cta.png" width="24%"/>
+  <img src="assets/serum_hero.png" width="24%"/>
+  <img src="assets/serum_solution.png" width="24%"/>
+  <img src="assets/serum_cta.png" width="24%"/>
 </p>
 
 ---
