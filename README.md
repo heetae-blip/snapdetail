@@ -3,13 +3,25 @@
 **One product photo → a complete e-commerce detail page, written and designed by AI.**
 
 <p align="center">
+  <img src="assets/showcase_vene.png" width="100%"/>
+</p>
+
+<p align="center"><em>Real production detail pages built with SnapDetail — VENE brand (Glow Serum &amp; Rose Cream).<br/>
+Built with the VENE production builders in <a href="examples/vene">examples/vene/</a>.</em></p>
+
+---
+
+## From a single new photo — automatically
+
+The config-driven engine generalizes those layouts. Give it **one product photo
+plus a name and price**, and it auto-builds a starter detail-page set — no
+designer, and no API key required (free offline mode):
+
+<p align="center">
   <img src="assets/demo_strip.png" width="100%"/>
 </p>
 
-<p align="center"><em>One real product photo in → a full Korean-marketplace detail page out.<br/>
-Generated offline, free, no API key required.</em></p>
-
-<p align="center"><strong>Same engine, a different product</strong> — a serum, from one photo, with no code changes:</p>
+<p align="center"><strong>Same engine, a different product</strong> — a serum, from one photo:</p>
 
 <p align="center">
   <img src="assets/serum_hero.png" width="24%"/>
