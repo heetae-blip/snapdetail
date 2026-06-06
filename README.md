@@ -3,9 +3,16 @@
 **One product photo → a complete e-commerce detail page, written and designed by AI.**
 
 <p align="center">
-  <img src="assets/sample_hero.png" width="30%"/>
-  <img src="assets/sample_solution.png" width="30%"/>
-  <img src="assets/sample_cta.png" width="30%"/>
+  <img src="assets/demo_strip.png" width="100%"/>
+</p>
+
+<p align="center"><em>One real product photo in → a full Korean-marketplace detail page out.<br/>
+Generated offline, free, no API key required.</em></p>
+
+<p align="center">
+  <img src="assets/sample_hero.png" width="24%"/>
+  <img src="assets/sample_solution.png" width="24%"/>
+  <img src="assets/sample_cta.png" width="24%"/>
 </p>
 
 ---
