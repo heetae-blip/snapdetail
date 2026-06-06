@@ -1,7 +1,8 @@
 """End-to-end: photo + name + price  ->  ready-to-render ProductSpec."""
 from __future__ import annotations
 import os
-from snapdetail.spec import ProductSpec, Ingredient, Benefit, Stat, Step
+from snapdetail.spec import (ProductSpec, Ingredient, Benefit, Stat, Step,
+                             Compare, Review, Cert, Faq)
 from .analyze import extract_palette, describe_photo
 from .copywrite import write_copy
 
@@ -62,6 +63,14 @@ def spec_from_photo(photo_path: str, name: str, price: str = "",
         clinical=[Stat(**_pick(x, Stat)) for x in copy.get("clinical", [])],
         steps=[Step(**_pick(x, Step)) for x in copy.get("steps", [])],
         cta_line=copy.get("cta_line", ""),
+        brand_story=copy.get("brand_story", []),
+        compare=[Compare(**_pick(x, Compare)) for x in copy.get("compare", [])],
+        survey=[Stat(**_pick(x, Stat)) for x in copy.get("survey", [])],
+        reviews=[Review(**_pick(x, Review)) for x in copy.get("reviews", [])],
+        certs=[Cert(**_pick(x, Cert)) for x in copy.get("certs", [])],
+        faqs=[Faq(**_pick(x, Faq)) for x in copy.get("faqs", [])],
+        ingredients_full=[Ingredient(**_pick(x, Ingredient)) for x in copy.get("ingredients_full", [])],
+        spec_rows=copy.get("spec_rows", []),
         photos={"hero": os.path.abspath(photo_path)},
     )
     return spec
